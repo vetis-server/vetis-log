@@ -12,18 +12,14 @@ keywords = ["http", "modules", "logging", "tracing"]
 publish = true
 rust-version = "1.86.0"
 
+[package.metadata.cargo-machete]
+ignored = ["jiff", "tracing"]
+
 [dependencies]
-jiff = "1.0.1"
-log = { version = "0.4.34", features = ["serde_core"] }
-logforth = { version = "0.30.1", features = [
-    "append-syslog",
-    "append-file",
-    "bridge-log",
-    "layout-text",
-] }
-logforth-core = "0.4.0"
+jiff = "1.1.0"
 serde = { version = "1.0.229", features = ["derive"] }
 typetag = "0.2.21"
+tracing = "0.1.44"
 vetis = { path = "../vetis/vetis" }
 
 # [patch.crates-io]
