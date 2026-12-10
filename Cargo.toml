@@ -12,15 +12,26 @@ keywords = ["http", "modules", "logging", "tracing"]
 publish = true
 rust-version = "1.86.0"
 
+[features]
+default = ["runtime-tokio"]
+runtime-tokio = ["dep:vetis-tokio"]
+
 [package.metadata.cargo-machete]
 ignored = ["jiff", "tracing"]
 
 [dependencies]
-jiff = "1.1.0"
-serde = { version = "1.0.229", features = ["derive"] }
+dashmap = "6.2.1"
+jiff = "1.1.1"
+serde = { version = "1.0.230", features = ["derive"] }
 typetag = "0.2.21"
-tracing = "0.1.44"
+tracing = { version = "0.1.44" }
+tracing-appender = { version = "0.2.5" }
+tracing-subscriber = { version = "0.3.23", features = [
+  "env-filter",
+  "registry",
+] }
 vetis = { path = "../vetis/vetis" }
+vetis-tokio = { path = "../vetis-tokio", optional = true }
 
 # [patch.crates-io]
 # vetis = { path = "../vetis/vetis" }

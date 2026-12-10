@@ -3,11 +3,27 @@ use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use vetis::{Str, log::LogConfig};
 
+#[derive(Clone, Serialize, Deserialize, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+#[serde(rename_all = "lowercase")]
+/// File roll strategies.
+pub enum RollStrategy {
+    /// Per minute
+    Minutely,
+    /// Per hour
+    Hourly,
+    /// Per day
+    Daily,
+    /// Per week
+    Weekly,
+    /// Never roll
+    Never,
+}
+
 /// Builder for creating `FileLogConfig` instances.
 pub struct FileLogConfigBuilder {
     pub(crate) log_level: Str,
     log_path: PathBuf,
-    roll_strategy: Str,
+    roll_strategy: RollStrategy,
     size: usize,
 }
 
@@ -37,8 +53,8 @@ impl FileLogConfigBuilder {
     /// # Returns
     ///
     /// * `Self` - The builder.
-    pub fn roll_strategy(mut self, strategy: &str) -> Self {
-        self.roll_strategy = strategy.into();
+    pub fn roll_strategy(mut self, strategy: RollStrategy) -> Self {
+        self.roll_strategy = strategy;
         self
     }
 
@@ -68,7 +84,7 @@ impl FileLogConfigBuilder {
 pub struct FileLogConfig {
     log_level: Str,
     log_path: PathBuf,
-    roll_strategy: Str,
+    roll_strategy: RollStrategy,
     size: usize,
 }
 
@@ -77,7 +93,7 @@ impl Default for FileLogConfig {
         Self {
             log_level: DEFAULT_LOG_LEVEL.into(),
             log_path: ".".into(),
-            roll_strategy: "daily".into(),
+            roll_strategy: RollStrategy::Daily,
             size: 0,
         }
     }
@@ -104,7 +120,7 @@ impl FileLogConfig {
         FileLogConfigBuilder {
             log_level: DEFAULT_LOG_LEVEL.into(),
             log_path: ".".into(),
-            roll_strategy: "daily".into(),
+            roll_strategy: RollStrategy::Daily,
             size: 0,
         }
     }
@@ -131,8 +147,8 @@ impl FileLogConfig {
     ///
     /// # Returns
     ///
-    /// * `&Str` - Roll strategy (eg. daily, weekly, etc...)
-    pub fn roll_strategy(&self) -> &Str {
+    /// * `&RollStrategy` - Roll strategy (eg. daily, weekly, etc...)
+    pub fn roll_strategy(&self) -> &RollStrategy {
         &self.roll_strategy
     }
 
