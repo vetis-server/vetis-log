@@ -28,11 +28,7 @@ impl tracing::field::Visit for HostVisitor {
 
     fn record_debug(&mut self, field: &tracing::field::Field, value: &dyn std::fmt::Debug) {
         if field.name() == "host" {
-            self.host = Some(
-                format!("{:?}", value)
-                    .trim_matches('"')
-                    .to_string(),
-            );
+            self.host = Some(format!("{:?}", value).trim_matches('"').to_string());
         }
     }
 }
@@ -44,18 +40,19 @@ pub(crate) struct HostRoutingLayer {
 
 impl HostRoutingLayer {
     pub fn new(server_config: HostLogConfig) -> Self {
-        Self { hosts: DashMap::new(), server_config }
+        Self {
+            hosts: DashMap::new(),
+            server_config,
+        }
     }
 
     pub fn configure_host(&self, host: impl Into<String>, config: HostLogConfig) {
-        self.hosts
-            .insert(host.into(), config);
+        self.hosts.insert(host.into(), config);
     }
 
     #[allow(unused)]
     pub fn remove_host(&self, host: &str) {
-        self.hosts
-            .remove(host);
+        self.hosts.remove(host);
     }
 }
 
@@ -69,8 +66,7 @@ where
 
         if let Some(host) = visitor.host {
             if let Some(span) = ctx.span(id) {
-                span.extensions_mut()
-                    .insert(HostTag(host));
+                span.extensions_mut().insert(HostTag(host));
             }
         }
     }
@@ -81,33 +77,22 @@ where
 
         if let Some(host) = visitor.host {
             if let Some(span) = ctx.span(id) {
-                span.extensions_mut()
-                    .insert(HostTag(host));
+                span.extensions_mut().insert(HostTag(host));
             }
         }
     }
 
     fn on_event(&self, event: &Event<'_>, ctx: Context<'_, S>) {
-        let host = ctx
-            .event_scope(event)
-            .and_then(|scope| {
-                scope
-                    .from_root()
-                    .find_map(|span| {
-                        span.extensions()
-                            .get::<HostTag>()
-                            .map(|tag| tag.0.clone())
-                    })
-            });
+        let host = ctx.event_scope(event).and_then(|scope| {
+            scope
+                .from_root()
+                .find_map(|span| span.extensions().get::<HostTag>().map(|tag| tag.0.clone()))
+        });
 
-        let target_host = host
-            .as_deref()
-            .unwrap_or("server");
+        let target_host = host.as_deref().unwrap_or("server");
         let meta = event.metadata();
 
-        let host_entry = host
-            .as_deref()
-            .and_then(|h| self.hosts.get(h));
+        let host_entry = host.as_deref().and_then(|h| self.hosts.get(h));
 
         let active_config: &HostLogConfig = match &host_entry {
             Some(entry) => entry.value(),

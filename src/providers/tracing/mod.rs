@@ -43,9 +43,7 @@ fn create_log_config(name: &str, log_config: &dyn LogConfig) -> VetisResult<Host
         };
 
         sinks.push(LogSink::rolling_file(
-            &file
-                .log_path()
-                .to_string_lossy(),
+            &file.log_path().to_string_lossy(),
             &format!("{}.log", name),
             rotation,
         ));
@@ -66,7 +64,10 @@ pub fn init(config: &ServerConfig) -> VetisResult<()> {
     let server_config = if let Some(server_config) = config.log() {
         create_log_config("server", server_config)?
     } else {
-        HostLogConfig { level: LevelFilter::ERROR, sinks: vec![LogSink::stdout()] }
+        HostLogConfig {
+            level: LevelFilter::ERROR,
+            sinks: vec![LogSink::stdout()],
+        }
     };
 
     let host_layer = HostRoutingLayer::new(server_config);

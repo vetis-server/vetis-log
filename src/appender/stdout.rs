@@ -21,7 +21,9 @@ impl StdoutLogConfigBuilder {
 
     /// Build StdoutLogConfig instance
     pub fn build(self) -> StdoutLogConfig {
-        StdoutLogConfig { log_level: self.log_level }
+        StdoutLogConfig {
+            log_level: self.log_level,
+        }
     }
 }
 
@@ -33,7 +35,9 @@ pub struct StdoutLogConfig {
 
 impl Default for StdoutLogConfig {
     fn default() -> Self {
-        Self { log_level: DEFAULT_LOG_LEVEL.into() }
+        Self {
+            log_level: DEFAULT_LOG_LEVEL.into(),
+        }
     }
 }
 
@@ -55,7 +59,9 @@ impl StdoutLogConfig {
     ///
     /// * `StdoutLogConfigBuilder` - The builder.
     pub fn builder() -> StdoutLogConfigBuilder {
-        StdoutLogConfigBuilder { log_level: DEFAULT_LOG_LEVEL.into() }
+        StdoutLogConfigBuilder {
+            log_level: DEFAULT_LOG_LEVEL.into(),
+        }
     }
 
     /// Allow get log level

@@ -24,7 +24,10 @@ impl SysLogConfigBuilder {
 
     /// Build SysLogConfig instance
     pub fn build(self) -> SysLogConfig {
-        SysLogConfig { log_level: self.log_level, socket_path: "/var/log/syslog".into() }
+        SysLogConfig {
+            log_level: self.log_level,
+            socket_path: "/var/log/syslog".into(),
+        }
     }
 }
 
@@ -40,7 +43,10 @@ pub struct SysLogConfig {
 #[cfg(target_family = "unix")]
 impl Default for SysLogConfig {
     fn default() -> Self {
-        Self { log_level: DEFAULT_LOG_LEVEL.into(), socket_path: "/var/log/syslog".into() }
+        Self {
+            log_level: DEFAULT_LOG_LEVEL.into(),
+            socket_path: "/var/log/syslog".into(),
+        }
     }
 }
 
@@ -64,7 +70,9 @@ impl SysLogConfig {
     ///
     /// * `SysLogConfig` - The builder.
     pub fn builder() -> SysLogConfigBuilder {
-        SysLogConfigBuilder { log_level: DEFAULT_LOG_LEVEL.into() }
+        SysLogConfigBuilder {
+            log_level: DEFAULT_LOG_LEVEL.into(),
+        }
     }
 
     /// Allow get log level

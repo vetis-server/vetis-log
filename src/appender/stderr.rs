@@ -21,7 +21,9 @@ impl StderrLogConfigBuilder {
 
     /// Build StderrLogConfig instance
     pub fn build(self) -> StderrLogConfig {
-        StderrLogConfig { log_level: self.log_level }
+        StderrLogConfig {
+            log_level: self.log_level,
+        }
     }
 }
 
@@ -33,7 +35,9 @@ pub struct StderrLogConfig {
 
 impl Default for StderrLogConfig {
     fn default() -> Self {
-        Self { log_level: DEFAULT_LOG_LEVEL.into() }
+        Self {
+            log_level: DEFAULT_LOG_LEVEL.into(),
+        }
     }
 }
 
@@ -55,7 +59,9 @@ impl StderrLogConfig {
     ///
     /// * `StderrLogConfigBuilder` - The builder.
     pub fn builder() -> StderrLogConfigBuilder {
-        StderrLogConfigBuilder { log_level: DEFAULT_LOG_LEVEL.into() }
+        StderrLogConfigBuilder {
+            log_level: DEFAULT_LOG_LEVEL.into(),
+        }
     }
 
     /// Allow get log level

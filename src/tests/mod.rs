@@ -6,18 +6,14 @@ use crate::appender::{
 
 #[test]
 fn stdout_builder_keeps_log_level() {
-    let config = StdoutLogConfig::builder()
-        .log_level("DEBUG")
-        .build();
+    let config = StdoutLogConfig::builder().log_level("DEBUG").build();
 
     assert_eq!(config.log_level, "DEBUG");
 }
 
 #[test]
 fn stderr_builder_keeps_log_level() {
-    let config: StderrLogConfig = StderrLogConfig::builder()
-        .log_level("WARN")
-        .build();
+    let config: StderrLogConfig = StderrLogConfig::builder().log_level("WARN").build();
 
     assert_eq!(config.log_level, "WARN");
 }
@@ -31,6 +27,9 @@ fn file_builder_keeps_values() {
         .build();
 
     assert_eq!(config.log_level(), "TRACE");
-    assert_eq!(config.log_path(), &std::path::PathBuf::from("/tmp/vetis.log"));
+    assert_eq!(
+        config.log_path(),
+        &std::path::PathBuf::from("/tmp/vetis.log")
+    );
     assert_eq!(config.roll_strategy(), &RollStrategy::Daily);
 }

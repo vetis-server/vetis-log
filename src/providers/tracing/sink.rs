@@ -13,7 +13,10 @@ impl LogSink {
         W: Write + Send + 'static,
     {
         let (non_blocking, guard) = tracing_appender::non_blocking(writer);
-        Self { writer: non_blocking, _guard: guard }
+        Self {
+            writer: non_blocking,
+            _guard: guard,
+        }
     }
 
     pub fn rolling_file(dir: &str, filename: &str, rotation: Rotation) -> Self {
