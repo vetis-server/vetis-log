@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT OR Apache-2.0"
 keywords = ["http", "modules", "logging", "tracing"]
 publish = true
-rust-version = "1.86.0"
+rust-version = "1.90.0"
 
 [features]
 default = ["runtime-tokio"]
@@ -25,13 +25,16 @@ jiff = "1.1.1"
 serde = { version = "1.0.230", features = ["derive"] }
 typetag = "0.2.21"
 tracing = { version = "0.1.44" }
-tracing-appender = { version = "0.2.5" }
-tracing-subscriber = { version = "0.3.23", features = [
+tracing-appender = { version = "0.2.6" }
+tracing-subscriber = { version = "0.3.24", features = [
   "env-filter",
   "registry",
+  "json",
 ] }
-vetis = { path = "../vetis/vetis" }
+vetis = { version = "0.1.7" }
 vetis-tokio = { path = "../vetis-tokio", optional = true }
+opentelemetry_sdk = "0.33.1"
+opentelemetry-appender-tracing = "0.33.1"
 
 # [patch.crates-io]
 # vetis = { path = "../vetis/vetis" }

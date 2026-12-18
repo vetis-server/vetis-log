@@ -1,21 +1,23 @@
+use crate::{DEFAULT_LOG_LEVEL, appender::LogFormat};
 use serde::{Deserialize, Serialize};
 use vetis::{Str, log::LogConfig};
-
-use crate::DEFAULT_LOG_LEVEL;
 
 /// Builder for creating `StdoutLogConfig` instances.
 pub struct StdoutLogConfigBuilder {
     log_level: Str,
+    format: LogFormat,
 }
 
 impl StdoutLogConfigBuilder {
     /// Allow set the log level.
-    ///
-    /// # Returns
-    ///
-    /// * `Self` - The builder.
     pub fn log_level(mut self, level: &str) -> Self {
         self.log_level = level.into();
+        self
+    }
+
+    /// Allow set the log format.
+    pub fn format(mut self, format: LogFormat) -> Self {
+        self.format = format;
         self
     }
 
@@ -23,6 +25,7 @@ impl StdoutLogConfigBuilder {
     pub fn build(self) -> StdoutLogConfig {
         StdoutLogConfig {
             log_level: self.log_level,
+            format: self.format,
         }
     }
 }
@@ -31,12 +34,14 @@ impl StdoutLogConfigBuilder {
 #[derive(Clone, Serialize, Deserialize, Debug)]
 pub struct StdoutLogConfig {
     pub(crate) log_level: Str,
+    format: LogFormat,
 }
 
 impl Default for StdoutLogConfig {
     fn default() -> Self {
         Self {
             log_level: DEFAULT_LOG_LEVEL.into(),
+            format: LogFormat::Json,
         }
     }
 }
@@ -54,22 +59,20 @@ impl LogConfig for StdoutLogConfig {
 
 impl StdoutLogConfig {
     /// Allow create a new `StdoutLogConfigBuilder` with default settings.
-    ///
-    /// # Returns
-    ///
-    /// * `StdoutLogConfigBuilder` - The builder.
     pub fn builder() -> StdoutLogConfigBuilder {
         StdoutLogConfigBuilder {
             log_level: DEFAULT_LOG_LEVEL.into(),
+            format: LogFormat::Json,
         }
     }
 
-    /// Allow get log level
-    ///
-    /// # Returns
-    ///
-    /// * `&Str` - Log level (eg. INFO, DEBUG, etc...)
+    /// Returns log level
     pub fn log_level(&self) -> &Str {
         &self.log_level
+    }
+
+    /// Returns log format
+    pub fn format(&self) -> &LogFormat {
+        &self.format
     }
 }
