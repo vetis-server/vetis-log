@@ -104,7 +104,7 @@ server:
 
 - **log_level**: Log level: TRACE, WARN, DEBUG, INFO, ERROR and FATAL
 
-### Runtime Features
+### Feature Flags
 
 Choose the appropriate runtime feature for your project:
 
