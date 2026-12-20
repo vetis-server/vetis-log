@@ -31,7 +31,7 @@ tracing-subscriber = { version = "0.3.24", features = [
   "registry",
   "json",
 ] }
-vetis = { version = "0.1.7" }
+vetis = { path = "../vetis/vetis" }
 vetis-tokio = { path = "../vetis-tokio", optional = true }
 opentelemetry_sdk = "0.33.1"
 opentelemetry-appender-tracing = "0.33.1"
