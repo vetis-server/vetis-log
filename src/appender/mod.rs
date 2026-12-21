@@ -7,6 +7,7 @@ pub use file::{FileLogConfig, FileLogConfigBuilder, RollStrategy};
 use serde::{Deserialize, Serialize};
 pub use stderr::{StderrLogConfig, StderrLogConfigBuilder};
 pub use stdout::{StdoutLogConfig, StdoutLogConfigBuilder};
+#[cfg(target_family = "unix")]
 pub use syslog::{SysLogConfig, SysLogConfigBuilder};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
