@@ -1,6 +1,6 @@
 [package]
 name = "vetis-log"
-version = "0.1.0-beta.4"
+version = "0.1.0-beta.5"
 authors = ["Rogerio Araújo <rogerio.araujo@gmail.com>"]
 edition = "2024"
 repository = "https://github.com/vetis-server/vetis-log"
@@ -17,11 +17,10 @@ default = ["runtime-tokio"]
 runtime-tokio = ["dep:vetis-tokio"]
 
 [package.metadata.cargo-machete]
-ignored = ["jiff", "tracing"]
+ignored = ["tracing"]
 
 [dependencies]
 dashmap = "6.2.1"
-jiff = "1.1.1"
 serde = { version = "1.0.230", features = ["derive"] }
 typetag = "0.2.21"
 tracing = { version = "0.1.44" }
