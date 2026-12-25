@@ -1711,9 +1711,9 @@ checksum = "ba73ea9cf16a25df0c8caa16c51acb937d5712a8429db78a3ee29d5dcacd3a65"
 
 [[package]]
 name = "vetis"
-version = "0.1.8-dev.1"
+version = "0.1.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5dc59a3205e0842293db616461afb31881cc4ebb6140063b8e7a658ce7fb752"
+checksum = "d7f02aef1c5d2dc348686485eadd68180d7e2c9b302ddd7c042413fb234d7275"
 dependencies = [
  "cel",
  "compact_str",
@@ -1725,7 +1725,6 @@ dependencies = [
  "rustls-pki-types",
  "serde",
  "thiserror",
- "time",
  "tracing",
  "typetag",
 ]
